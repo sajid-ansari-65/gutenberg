@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Enhancements
+
+-   `ColorVariations` accepts a `showTitles` prop to show each variation's title under its preview ([#88589](https://github.com/WordPress/gutenberg/pull/88589)).
+
 ### Bug Fixes
 
 -   Blocks & Elements: Keep the search field and filter button inside the screen when the page has no `border-box` reset ([#88138](https://github.com/WordPress/gutenberg/pull/88138)).
