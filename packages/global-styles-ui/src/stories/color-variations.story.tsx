@@ -23,10 +23,12 @@ export default {
 	component: ColorVariations,
 	args: {
 		title: 'Palette',
+		showCurrent: true,
 	},
 	argTypes: {
 		title: { control: 'text' },
 		gap: { control: { type: 'number', min: 0, max: 8 } },
+		showCurrent: { control: 'boolean' },
 	},
 };
 
@@ -92,6 +94,24 @@ const UNCUSTOMIZED: GlobalStylesConfig = {
 	styles: { spacing: { blockGap: '2rem' } },
 };
 
+// A site whose owner already set its colors by hand.
+const CUSTOMIZED: GlobalStylesConfig = {
+	settings: {
+		color: {
+			palette: {
+				theme: palette( 'Custom', [
+					'#fff8e1',
+					'#3e2723',
+					'#ff7043',
+					'#ffe0b2',
+					'#6d4c41',
+				] ),
+			},
+		},
+	},
+	styles: { spacing: { blockGap: '2rem' } },
+};
+
 /**
  * Creates a registry whose core data store offers the theme's color
  * variations, which the picker reads when it's given none.
@@ -147,6 +167,7 @@ function Demo( {
 	variations?: StyleVariation[];
 	title?: string;
 	gap?: number;
+	showCurrent?: boolean;
 } ) {
 	const registry = useMemo( createThemeRegistry, [] );
 	const [ value, setValue ] = useState( initialValue );
@@ -165,7 +186,7 @@ function Demo( {
 	);
 }
 
-type StoryArgs = { title?: string; gap?: number };
+type StoryArgs = { title?: string; gap?: number; showCurrent?: boolean };
 
 export const ThemeVariations = ( args: StoryArgs ) => (
 	<Demo { ...args } initialValue={ UNCUSTOMIZED } />
@@ -179,3 +200,27 @@ export const GivenVariations = ( args: StoryArgs ) => (
 	/>
 );
 GivenVariations.args = { title: 'Suggested palettes' };
+
+export const GivenVariationsOnACustomizedSite = ( args: StoryArgs ) => (
+	<Demo
+		{ ...args }
+		initialValue={ CUSTOMIZED }
+		variations={ SUGGESTED_PALETTES }
+	/>
+);
+GivenVariationsOnACustomizedSite.args = { title: 'Suggested palettes' };
+
+// A site whose colors are one of the suggestions.
+const USING_LAGOON: GlobalStylesConfig = {
+	settings: { color: SUGGESTED_PALETTES[ 1 ].settings?.color },
+	styles: { spacing: { blockGap: '2rem' } },
+};
+
+export const GivenVariationsIncludingTheSiteColors = ( args: StoryArgs ) => (
+	<Demo
+		{ ...args }
+		initialValue={ USING_LAGOON }
+		variations={ SUGGESTED_PALETTES }
+	/>
+);
+GivenVariationsIncludingTheSiteColors.args = { title: 'Suggested palettes' };
