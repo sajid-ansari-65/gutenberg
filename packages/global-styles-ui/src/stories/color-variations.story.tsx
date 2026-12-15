@@ -76,6 +76,21 @@ const THEME_VARIATIONS: StyleVariation[] = [
 	},
 } ) );
 
+// Palettes a host suggests in place of the theme's, such as an AI chat would.
+const SUGGESTED_PALETTES: StyleVariation[] = [
+	[ 'Sunrise', [ '#fff7ed', '#3b1d0f', '#f97316', '#fed7aa', '#0f766e' ] ],
+	[ 'Lagoon', [ '#f0fdfa', '#042f2e', '#0d9488', '#99f6e4', '#be123c' ] ],
+	[ 'Orchard', [ '#fefce8', '#1a2e05', '#65a30d', '#d9f99d', '#9333ea' ] ],
+	[ 'Slate', [ '#0f172a', '#f1f5f9', '#38bdf8', '#1e293b', '#fbbf24' ] ],
+].map( ( [ title, colors ] ) => ( {
+	title: title as string,
+	settings: {
+		color: {
+			palette: { theme: palette( title as string, colors as string[] ) },
+		},
+	},
+} ) );
+
 // A site with no colors of its own, and a setting every pick must keep.
 const UNCUSTOMIZED: GlobalStylesConfig = {
 	settings: {},
@@ -134,6 +149,7 @@ function Demo( {
 	...props
 }: {
 	initialValue: GlobalStylesConfig;
+	variations?: StyleVariation[];
 	title?: string;
 	gap?: number;
 } ) {
@@ -159,3 +175,12 @@ type StoryArgs = { title?: string; gap?: number };
 export const ThemeVariations = ( args: StoryArgs ) => (
 	<Demo { ...args } initialValue={ UNCUSTOMIZED } />
 );
+
+export const GivenVariations = ( args: StoryArgs ) => (
+	<Demo
+		{ ...args }
+		initialValue={ UNCUSTOMIZED }
+		variations={ SUGGESTED_PALETTES }
+	/>
+);
+GivenVariations.args = { title: 'Suggested palettes' };
