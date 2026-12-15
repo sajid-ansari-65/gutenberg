@@ -26,6 +26,7 @@ export default {
 	argTypes: {
 		title: { control: 'text' },
 		gap: { control: { type: 'number', min: 0, max: 8 } },
+		showTitles: { control: 'boolean' },
 	},
 };
 
@@ -136,6 +137,7 @@ function Demo( {
 	initialValue: GlobalStylesConfig;
 	title?: string;
 	gap?: number;
+	showTitles?: boolean;
 } ) {
 	const registry = useMemo( createThemeRegistry, [] );
 	const [ value, setValue ] = useState( initialValue );
@@ -154,7 +156,7 @@ function Demo( {
 	);
 }
 
-type StoryArgs = { title?: string; gap?: number };
+type StoryArgs = { title?: string; gap?: number; showTitles?: boolean };
 
 export const ThemeVariations = ( args: StoryArgs ) => (
 	<Demo { ...args } initialValue={ UNCUSTOMIZED } />
